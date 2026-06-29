@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI SEO Blog Pack – FitLife Gym Hyderabad</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --green:#059669;--emerald:#10B981;--teal:#0D9488;
+      --light:#ECFDF5;--dark:#064E3B;--gray:#6B7280;
+      --white:#fff;--grad:linear-gradient(135deg,#059669,#0D9488);
+    }
+    body{font-family:'Inter',sans-serif;background:#F9FAFB;color:#111}
+
+    /* NAV */
+    nav{background:var(--dark);padding:16px 6%;display:flex;align-items:center;justify-content:space-between;}
+    .logo{font-family:'Poppins',sans-serif;font-weight:800;font-size:1.3rem;color:var(--white);}
+    .logo span{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+    .nav-tag{background:var(--green);color:white;font-size:0.75rem;padding:4px 12px;border-radius:20px;font-weight:600;}
+
+    /* HERO */
+    .hero{background:var(--dark);padding:70px 6% 60px;text-align:center;}
+    .hero-badge{display:inline-block;background:rgba(5,150,105,0.3);border:1px solid var(--green);color:#6EE7B7;font-size:0.78rem;padding:5px 16px;border-radius:20px;margin-bottom:20px;font-weight:600;}
+    .hero h1{font-family:'Poppins',sans-serif;font-size:2.8rem;font-weight:800;color:var(--white);line-height:1.15;margin-bottom:16px;}
+    .hero h1 span{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+    .hero p{color:#A7F3D0;font-size:1.05rem;max-width:620px;margin:0 auto 32px;line-height:1.7;}
+    .hero-meta{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;}
+    .meta-item{text-align:center;}
+    .meta-item strong{display:block;font-family:'Poppins',sans-serif;font-size:1.6rem;font-weight:800;color:var(--white);}
+    .meta-item span{font-size:0.8rem;color:#A7F3D0;}
+
+    /* SECTION */
+    section{padding:64px 6%;}
+    .sec-label{font-size:0.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--green);margin-bottom:10px;}
+    h2{font-family:'Poppins',sans-serif;font-size:2rem;font-weight:700;color:var(--dark);margin-bottom:8px;}
+    .sub{color:var(--gray);margin-bottom:40px;font-size:0.95rem;line-height:1.6;}
+
+    /* BRIEF */
+    .brief-box{background:var(--light);border-radius:16px;padding:32px;border-left:5px solid var(--green);}
+    .brief-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;margin-top:20px;}
+    .brief-item label{font-size:0.72rem;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:1px;}
+    .brief-item p{font-size:0.9rem;color:var(--dark);margin-top:4px;font-weight:600;}
+
+    /* KEYWORD TABLE */
+    .keyword-table{width:100%;border-collapse:collapse;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.07);}
+    .keyword-table thead{background:var(--grad);}
+    .keyword-table thead th{color:white;padding:14px 18px;font-size:0.85rem;font-weight:700;text-align:left;}
+    .keyword-table tbody tr{background:white;border-bottom:1px solid #E5E7EB;}
+    .keyword-table tbody tr:nth-child(even){background:#F9FAFB;}
+    .keyword-table tbody td{padding:13px 18px;font-size:0.85rem;color:#374151;}
+    .intent-badge{display:inline-block;padding:3px 10px;border-radius:12px;font-size:0.72rem;font-weight:700;}
+    .informational{background:#DBEAFE;color:#1D4ED8;}
+    .local{background:#FEF3C7;color:#D97706;}
+    .transactional{background:#FCE7F3;color:#BE185D;}
+    .commercial{background:#F0FDF4;color:#15803D;}
+
+    /* CONTENT CLUSTER */
+    .cluster-wrap{display:grid;grid-template-columns:1fr 2fr;gap:24px;align-items:start;}
+    .pillar-card{background:var(--grad);border-radius:16px;padding:28px;color:white;position:sticky;top:80px;}
+    .pillar-card h3{font-family:'Poppins',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:8px;}
+    .pillar-card p{font-size:0.85rem;opacity:0.9;line-height:1.6;}
+    .pillar-card .pillar-url{margin-top:14px;background:rgba(255,255,255,0.2);padding:8px 12px;border-radius:8px;font-size:0.78rem;font-family:monospace;}
+    .cluster-cards{display:flex;flex-direction:column;gap:14px;}
+    .cluster-item{background:white;border-radius:12px;padding:20px 24px;box-shadow:0 2px 12px rgba(0,0,0,0.06);display:flex;gap:16px;align-items:flex-start;}
+    .cluster-num{background:var(--light);color:var(--green);font-weight:800;font-size:0.9rem;padding:8px 14px;border-radius:10px;flex-shrink:0;font-family:'Poppins',sans-serif;}
+    .cluster-info h4{font-size:0.95rem;font-weight:700;color:var(--dark);margin-bottom:4px;}
+    .cluster-info p{font-size:0.82rem;color:var(--gray);line-height:1.5;}
+    .link-arrow{font-size:0.78rem;color:var(--green);font-weight:600;margin-top:6px;display:block;}
+
+    /* BLOG CARDS */
+    .blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;}
+    .blog-card{background:white;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.07);transition:transform .2s;}
+    .blog-card:hover{transform:translateY(-4px);}
+    .blog-thumb{height:160px;display:flex;align-items:center;justify-content:center;font-size:3.5rem;}
+    .blog-body{padding:24px;}
+    .blog-meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;}
+    .blog-tag{font-size:0.7rem;padding:3px 10px;border-radius:12px;font-weight:700;}
+    .tag-green{background:var(--light);color:var(--green);}
+    .tag-blue{background:#DBEAFE;color:#1D4ED8;}
+    .tag-yellow{background:#FEF9C3;color:#A16207;}
+    .blog-card h3{font-family:'Poppins',sans-serif;font-size:1rem;font-weight:700;color:var(--dark);margin-bottom:10px;line-height:1.4;}
+    .blog-card p{font-size:0.83rem;color:var(--gray);line-height:1.6;margin-bottom:14px;}
+    .blog-stats{display:flex;gap:16px;}
+    .blog-stat{font-size:0.75rem;color:var(--gray);}
+    .blog-stat strong{color:var(--dark);}
+
+    /* BLOG OUTLINE */
+    .outline-card{background:white;border-radius:16px;padding:32px;box-shadow:0 4px 20px rgba(0,0,0,0.07);margin-bottom:24px;}
+    .outline-header{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:24px;}
+    .outline-title h3{font-family:'Poppins',sans-serif;font-size:1.15rem;font-weight:700;color:var(--dark);margin-bottom:6px;}
+    .outline-title p{font-size:0.82rem;color:var(--gray);}
+    .outline-badges{display:flex;gap:8px;flex-wrap:wrap;}
+    .badge{font-size:0.72rem;padding:4px 10px;border-radius:12px;font-weight:600;}
+    .badge-g{background:var(--light);color:var(--green);}
+    .badge-b{background:#DBEAFE;color:#1D4ED8;}
+    .badge-y{background:#FEF3C7;color:#D97706;}
+    .outline-structure h4{font-size:0.85rem;font-weight:700;color:var(--dark);margin:14px 0 6px;}
+    .h1-tag{color:var(--green);font-weight:800;}
+    .h2-tag{color:var(--teal);font-weight:700;}
+    .h3-tag{color:var(--gray);font-weight:600;}
+    .outline-structure ul{list-style:none;padding-left:20px;}
+    .outline-structure ul li{font-size:0.85rem;color:#374151;padding:4px 0;line-height:1.5;}
+    .outline-structure ul li::before{content:"→ ";color:var(--green);}
+    .local-seo-box{background:var(--light);border-radius:10px;padding:14px 18px;margin-top:16px;}
+    .local-seo-box p{font-size:0.82rem;color:var(--dark);line-height:1.6;}
+    .local-seo-box strong{color:var(--green);}
+
+    /* PROMPTS */
+    .prompt-section{background:#064E3B;}
+    .prompt-card{background:#065F46;border-radius:16px;padding:28px;margin-bottom:20px;}
+    .prompt-card h3{color:white;font-family:'Poppins',sans-serif;font-size:1rem;font-weight:700;margin-bottom:16px;}
+    .prompt-box{background:#022c22;border-radius:10px;padding:16px 20px;border-left:3px solid var(--emerald);}
+    .prompt-box p{color:#6EE7B7;font-size:0.85rem;line-height:1.9;font-family:monospace;}
+    .output-label{font-size:0.72rem;font-weight:700;color:#A7F3D0;text-transform:uppercase;letter-spacing:1px;margin:16px 0 8px;}
+    .output-box{background:rgba(16,185,129,0.1);border-radius:10px;padding:14px 18px;}
+    .output-box p{color:#D1FAE5;font-size:0.85rem;line-height:1.8;}
+
+    /* CTA */
+    .cta-section{background:var(--grad);border-radius:20px;padding:52px;text-align:center;}
+    .cta-section h2{color:white;font-size:2rem;font-family:'Poppins',sans-serif;}
+    .cta-section p{color:rgba(255,255,255,0.85);margin:12px 0 28px;font-size:0.95rem;}
+    .btn-white{background:white;color:var(--green);padding:14px 32px;border-radius:30px;font-weight:700;font-size:0.95rem;text-decoration:none;display:inline-block;transition:transform .2s;}
+    .btn-white:hover{transform:scale(1.04);}
+
+    footer{background:var(--dark);color:rgba(255,255,255,0.5);text-align:center;padding:24px 6%;font-size:0.82rem;}
+
+    @media(max-width:768px){
+      .hero h1{font-size:1.8rem;}
+      .cluster-wrap{grid-template-columns:1fr;}
+      .pillar-card{position:static;}
+      .cta-section{padding:32px 20px;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">SEO<span>BlogPack</span></div>
+  <span class="nav-tag">Task 3 – Future Interns PE</span>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">🔍 AI SEO Blog & Content Cluster Generator</div>
+  <h1>AI-Generated <span>SEO Blog Pack</span><br/>for FitLife Gym, Hyderabad</h1>
+  <p>Complete SEO blog outlines, long-form content, keyword strategy, content clusters, and local SEO — all built using structured AI prompts.</p>
+  <div class="hero-meta">
+    <div class="meta-item"><strong>5</strong><span>Target Keywords</span></div>
+    <div class="meta-item"><strong>3</strong><span>Full Blog Outlines</span></div>
+    <div class="meta-item"><strong>1</strong><span>Content Cluster</span></div>
+    <div class="meta-item"><strong>4</strong><span>Prompts Used</span></div>
+  </div>
+</section>
+
+<!-- BUSINESS BRIEF -->
+<section style="background:white;">
+  <div class="sec-label">Business Brief</div>
+  <h2>Business & SEO Context</h2>
+  <p class="sub">The business and target audience used for all SEO content generation in this task.</p>
+  <div class="brief-box">
+    <p style="color:var(--gray);font-size:0.9rem;">This SEO Blog Pack was created for <strong>FitLife Gym</strong>, a local fitness center in Hyderabad targeting people aged 18–45 looking for gym memberships, personal training, and weight loss programs.</p>
+    <div class="brief-grid">
+      <div class="brief-item"><label>Business</label><p>FitLife Gym</p></div>
+      <div class="brief-item"><label>Location</label><p>Hyderabad, Telangana</p></div>
+      <div class="brief-item"><label>Audience</label><p>Men & Women, 18–45</p></div>
+      <div class="brief-item"><label>Services</label><p>Gym, Personal Training, Zumba, Diet Plans</p></div>
+      <div class="brief-item"><label>SEO Goal</label><p>Rank on Google in Hyderabad</p></div>
+      <div class="brief-item"><label>Content Type</label><p>Local SEO + Informational Blogs</p></div>
+      <div class="brief-item"><label>Tools Used</label><p>Claude AI</p></div>
+      <div class="brief-item"><label>Blog Frequency</label><p>2 posts/week</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- KEYWORD STRATEGY -->
+<section style="background:#F9FAFB;">
+  <div class="sec-label">Keyword Research</div>
+  <h2>Target Keyword Strategy</h2>
+  <p class="sub">AI-generated keyword list with search intent mapping for FitLife Gym's content plan.</p>
+  <table class="keyword-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Keyword</th>
+        <th>Search Intent</th>
+        <th>Est. Monthly Searches</th>
+        <th>Difficulty</th>
+        <th>Blog Topic</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td><strong>best gym in Hyderabad</strong></td>
+        <td><span class="intent-badge local">Local</span></td>
+        <td>2,400/mo</td>
+        <td>Medium</td>
+        <td>Top 10 Gyms in Hyderabad</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td><strong>weight loss tips for beginners</strong></td>
+        <td><span class="intent-badge informational">Informational</span></td>
+        <td>8,100/mo</td>
+        <td>Low</td>
+        <td>How to Lose Weight as a Beginner</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td><strong>gym membership Hyderabad</strong></td>
+        <td><span class="intent-badge transactional">Transactional</span></td>
+        <td>1,900/mo</td>
+        <td>Low</td>
+        <td>Gym Membership Guide Hyderabad</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td><strong>personal trainer near me Hyderabad</strong></td>
+        <td><span class="intent-badge local">Local</span></td>
+        <td>1,300/mo</td>
+        <td>Low</td>
+        <td>Benefits of Personal Training</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td><strong>home workout vs gym workout</strong></td>
+        <td><span class="intent-badge commercial">Commercial</span></td>
+        <td>5,400/mo</td>
+        <td>Medium</td>
+        <td>Home Workout vs Gym – Full Comparison</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- CONTENT CLUSTER -->
+<section style="background:white;">
+  <div class="sec-label">Content Cluster</div>
+  <h2>Content Cluster Map</h2>
+  <p class="sub">A pillar page linked to supporting cluster articles — this is how FitLife Gym dominates Google for fitness keywords in Hyderabad.</p>
+  <div class="cluster-wrap">
+    <div class="pillar-card">
+      <h3>🏆 Pillar Page</h3>
+      <p>The main hub page that links to all cluster articles. This ranks for the broadest keyword.</p>
+      <div style="margin-top:16px;">
+        <strong style="font-size:1rem;">The Ultimate Fitness Guide for Beginners in Hyderabad</strong>
+        <p style="margin-top:8px;opacity:0.85;">Target Keyword: <em>fitness guide Hyderabad</em></p>
+      </div>
+      <div class="pillar-url">/blog/fitness-guide-hyderabad</div>
+      <div style="margin-top:16px;font-size:0.78rem;opacity:0.8;">📌 This page links to all 5 cluster articles below ↓</div>
+    </div>
+    <div class="cluster-cards">
+      <div class="cluster-item">
+        <div class="cluster-num">C1</div>
+        <div class="cluster-info">
+          <h4>How to Choose the Best Gym in Hyderabad</h4>
+          <p>Covers equipment, trainers, fees, location, and what to look for before joining a gym.</p>
+          <span class="link-arrow">↗ Links to Pillar | Keyword: best gym in Hyderabad</span>
+        </div>
+      </div>
+      <div class="cluster-item">
+        <div class="cluster-num">C2</div>
+        <div class="cluster-info">
+          <h4>Weight Loss Tips for Absolute Beginners (2024)</h4>
+          <p>Diet, workout, sleep, and mindset tips. Targets high-volume informational searches.</p>
+          <span class="link-arrow">↗ Links to Pillar | Keyword: weight loss tips for beginners</span>
+        </div>
+      </div>
+      <div class="cluster-item">
+        <div class="cluster-num">C3</div>
+        <div class="cluster-info">
+          <h4>Gym Membership in Hyderabad – What You Should Know</h4>
+          <p>Pricing comparison, what's included, red flags to avoid, and how to pick the right plan.</p>
+          <span class="link-arrow">↗ Links to Pillar | Keyword: gym membership Hyderabad</span>
+        </div>
+      </div>
+      <div class="cluster-item">
+        <div class="cluster-num">C4</div>
+        <div class="cluster-info">
+          <h4>Why You Need a Personal Trainer (Not Just YouTube)</h4>
+          <p>Benefits of certified personal training vs self-taught workouts. Targets local intent.</p>
+          <span class="link-arrow">↗ Links to Pillar | Keyword: personal trainer near me Hyderabad</span>
+        </div>
+      </div>
+      <div class="cluster-item">
+        <div class="cluster-num">C5</div>
+        <div class="cluster-info">
+          <h4>Home Workout vs Gym Workout – Which is Better?</h4>
+          <p>Full comparison with pros/cons, ideal for readers deciding whether to join a gym.</p>
+          <span class="link-arrow">↗ Links to Pillar | Keyword: home workout vs gym workout</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG OVERVIEW CARDS -->
+<section style="background:#F9FAFB;">
+  <div class="sec-label">Blog Content Pack</div>
+  <h2>3 SEO Blog Posts Generated</h2>
+  <p class="sub">Full H1–H3 outlines with local SEO integration for each blog post.</p>
+  <div class="blog-grid">
+    <div class="blog-card">
+      <div class="blog-thumb" style="background:#ECFDF5;">🏋️</div>
+      <div class="blog-body">
+        <div class="blog-meta">
+          <span class="blog-tag tag-green">Local SEO</span>
+          <span class="blog-tag tag-blue">2,400 searches/mo</span>
+        </div>
+        <h3>How to Choose the Best Gym in Hyderabad – 2024 Guide</h3>
+        <p>Covers what to look for in a gym, equipment checklist, pricing guide, and why FitLife Gym stands out in Hyderabad.</p>
+        <div class="blog-stats">
+          <span class="blog-stat">📝 <strong>1,800</strong> words</span>
+          <span class="blog-stat">🎯 <strong>Local + Transactional</strong></span>
+        </div>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-thumb" style="background:#FEF3C7;">⚖️</div>
+      <div class="blog-body">
+        <div class="blog-meta">
+          <span class="blog-tag tag-blue">Informational</span>
+          <span class="blog-tag tag-yellow">8,100 searches/mo</span>
+        </div>
+        <h3>Weight Loss Tips for Beginners – What Actually Works in 2024</h3>
+        <p>A comprehensive guide on diet, exercise, sleep, and mindset for people starting their fitness journey.</p>
+        <div class="blog-stats">
+          <span class="blog-stat">📝 <strong>2,200</strong> words</span>
+          <span class="blog-stat">🎯 <strong>Informational</strong></span>
+        </div>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-thumb" style="background:#EDE9FE;">🥊</div>
+      <div class="blog-body">
+        <div class="blog-meta">
+          <span class="blog-tag tag-green">Commercial</span>
+          <span class="blog-tag tag-blue">5,400 searches/mo</span>
+        </div>
+        <h3>Home Workout vs Gym Workout – Which is Actually Better?</h3>
+        <p>Unbiased comparison of home workouts vs gym workouts covering cost, results, motivation, and equipment.</p>
+        <div class="blog-stats">
+          <span class="blog-stat">📝 <strong>2,000</strong> words</span>
+          <span class="blog-stat">🎯 <strong>Commercial</strong></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG OUTLINES -->
+<section style="background:white;">
+  <div class="sec-label">Blog Outlines (H1–H3)</div>
+  <h2>Full SEO Blog Outlines</h2>
+  <p class="sub">Structured H1–H3 outlines with local SEO city + service targeting built in.</p>
+
+  <!-- Blog 1 -->
+  <div class="outline-card">
+    <div class="outline-header">
+      <div class="outline-title">
+        <h3>Blog 1 — Best Gym in Hyderabad Guide</h3>
+        <p>Target Keyword: <strong>best gym in Hyderabad</strong> | Word Count: ~1,800</p>
+      </div>
+      <div class="outline-badges">
+        <span class="badge badge-g">Local SEO</span>
+        <span class="badge badge-b">2,400/mo</span>
+      </div>
+    </div>
+    <div class="outline-structure">
+      <p class="h1-tag">H1: How to Choose the Best Gym in Hyderabad – Complete 2024 Guide</p>
+
+      <h4>Introduction</h4>
+      <ul>
+        <li>Why choosing the right gym in Hyderabad matters for your fitness journey</li>
+        <li>What this guide covers (equipment, pricing, trainers, location)</li>
+      </ul>
+
+      <p class="h2-tag" style="margin-top:14px;">H2: What to Look for When Joining a Gym in Hyderabad</p>
+      <ul>
+        <li><span class="h3-tag">H3:</span> Equipment Quality and Availability</li>
+        <li><span class="h3-tag">H3:</span> Certified Personal Trainers on Staff</li>
+        <li><span class="h3-tag">H3:</span> Hygiene and Cleanliness Standards</li>
+        <li><span class="h3-tag">H3:</span> Flexible Membership Plans</li>
+      </ul>
+
+      <p class="h2-tag" style="margin-top:14px;">H2: Gym Membership Pricing in Hyderabad – What's Fair?</p>
+      <ul>
+        <li><span class="h3-tag">H3:</span> Budget gyms vs Premium gyms in Hyderabad</li>
+        <li><span class="h3-tag">H3:</span> Monthly vs Annual membership – which saves more?</li>
+        <li><span class="h3-tag">H3:</span> Hidden charges to watch out for</li>
+      </ul>
+
+      <p class="h2-tag" style="margin-top:14px;">H2: Top Areas with Good Gyms in Hyderabad</p>
+      <ul>
+        <li><span class="h3-tag">H3:</span> Best gyms in Jubilee Hills and Banjara Hills</li>
+        <li><span class="h3-tag">H3:</span> Best gyms in Kondapur and Gachibowli</li>
+        <li><span class="h3-tag">H3:</span> Best gyms in Secunderabad and Ameerpet</li>
+      </ul>
+
+      <p class="h2-tag" style="margin-top:14px;">H2: Why FitLife Gym is the Best Choice in Hyderabad</p>
+      <ul>
+        <li><span class="h3-tag">H3:</span> World-class equipment and clean facilities</li>
+        <li><span class="h3-tag">H3:</span> Certified trainers with personalized plans</li>
+        <li><span class="h3-tag">H3:</span> Affordable plans starting at ₹999/month</li>
+      </ul>
+
+      <p class="h2-tag" style="margin-top:14px;">H2: Conclusion + CTA</p>
+      <ul>
+        <li>Summary of what makes a great gym</li>
+        <li>Call to action: Visit FitLife Gym for a free trial</li>
+      </ul>
+
+      <div class="local-seo-box">
+        <p>📍 <strong>Local SEO Integration:</strong> This blog targets "best gym in Hyderabad", "gym near me Hyderabad", and area-specific keywords like "gym in Gachibowli", "gym in Banjara Hills". Meta description includes city + service + CTA.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Blog 2 -->
+  <div class="outline-card">
+    <div class="outline-header">
+      <div class="outline-title">
+        <h3>Blog 2 — Weight Loss Tips for Beginners</h3>
+        <p>Target Keyword: <strong>weight loss tips for beginners</strong> | Word Count: ~2,200</p>
+      </div>
+      <div class="outline-badges">
+        <span class="badge badge-b">Informational</span>
+        <span class="badge badge-y">8,100/mo</span>
+      </div>
+    </div>
+    <div class="outline-structure">
+      <p class="h1-tag">H1: Weight Loss Tips for Beginners – What Actually Works in 2024</p>
+
+      <h4>Introduction</h4>
+      <ul>
+        <li>Why most beginners fail at weight loss (and how to avoid it)</li>
+        <li>Setting realistic expectations from week 1</li>
+      </ul>
+
+      <p class="h2-tag" style="margin-top:14px;">H2: Diet Tips for Weight Loss Beginners</p>
+      <ul>
+        <li><span class="h3-tag">H3:</span> Calorie deficit explained simply</li>
+        <li><span class="h3-tag">H3:</span> Foods to eat and foods to avoid</li>
+        <li><span class="h3-tag">H3:</span> Meal timing and portion control tips</li>
+      </ul>
+
+      <p class="h2-tag" style="margin-top:14px;">H2: Exercise Routine for Beginners</p>
+      <ul>
+        <li><span class="h3-tag">H3:</span> How many days per week should you work out?</li>
+        <li><span class="h3-tag">H3:</span> Best beginner workouts for weight loss</li>
+        <li><span class="h3-tag">H3:</span> Cardio vs strength training for fat loss</li>
+      </ul>
+
+      <p class="h2-tag" style="margin-top:14px;">H2: Lifestyle Habits That Boost Weight Loss</p>
+      <ul>
+        <li><span class="h3-tag">H3:</span> Sleep and its impact on fat loss</li>
+        <li><span class="h3-tag">H3:</span> Stress management and cortisol control</li>
+        <li><span class="h3-tag">H3:</span> Hydration – how much water you actually need</li>
+      </ul>
+
+      <p class="h2-tag" style="margin-top:14px;">H2: Common Beginner Mistakes to Avoid</p>
+      <ul>
+        <li><span class="h3-tag">H3:</span> Skipping meals thinking it helps</li>
+        <li><span class="h3-tag">H3:</span> Over-exercising in week one</li>
+        <li><span class="h3-tag">H3:</span> Not tracking progress correctly</li>
+      </ul>
+
+      <p class="h2-tag" style="margin-top:14px;">H2: How a Personal Trainer in Hyderabad Can Speed Up Results</p>
+      <ul>
+        <li>Benefits of guided training at FitLife Gym</li>
+        <li>CTA: Book a free consultation with a trainer</li>
+      </ul>
+
+      <div class="local-seo-box">
+        <p>📍 <strong>Local SEO Integration:</strong> Ends with a local CTA targeting "personal trainer Hyderabad" and "weight loss gym Hyderabad". Internal link to Blog 1 (Best Gym in Hyderabad).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Blog 3 -->
+  <div class="outline-card">
+    <div class="outline-header">
+      <div class="outline-title">
+        <h3>Blog 3 — Home Workout vs Gym Workout</h3>
+        <p>Target Keyword: <strong>home workout vs gym workout</strong> | Word Count: ~2,000</p>
+      </div>
+      <div class="outline-badges">
+        <span class="badge badge-g">Commercial</span>
+        <span class="badge badge-b">5,400/mo</span>
+      </div>
+    </div>
+    <div class="outline-structure">
+      <p class="h1-tag">H1: Home Workout vs Gym Workout – Which is Actually Better in 2024?</p>
+
+      <h4>Introduction</h4>
+      <ul>
+        <li>The great debate: can you get real results without a gym membership?</li>
+        <li>What this article will compare (cost, results, motivation, equipment)</li>
+      </ul>
+
+      <p class="h2-tag" style="margin-top:14px;">H2: Home Workout – Pros and Cons</p>
+      <ul>
+        <li><span class="h3-tag">H3:</span> Pros: Convenience, no commute, free</li>
+        <li><span class="h3-tag">H3:</span> Cons: Limited equipment, low accountability, distractions</li>
+      </ul>
+
+      <p class="h2-tag" style="margin-top:14px;">H2: Gym Workout – Pros and Cons</p>
+      <ul>
+        <li><span class="h3-tag">H3:</span> Pros: Full equipment, trainer support, structured environment</li>
+        <li><span class="h3-tag">H3:</span> Cons: Membership cost, commute time</li>
+      </ul>
+
+      <p class="h2-tag" style="margin-top:14px;">H2: Head-to-Head Comparison</p>
+      <ul>
+        <li><span class="h3-tag">H3:</span> Cost comparison (home setup vs gym membership)</li>
+        <li><span class="h3-tag">H3:</span> Results comparison: who loses fat faster?</li>
+        <li><span class="h3-tag">H3:</span> Motivation and consistency – which works better?</li>
+        <li><span class="h3-tag">H3:</span> Best option for beginners vs advanced</li>
+      </ul>
+
+      <p class="h2-tag" style="margin-top:14px;">H2: The Verdict – Which Should You Choose?</p>
+      <ul>
+        <li>Decision framework based on goals and lifestyle</li>
+        <li>Who should go to the gym vs work out at home</li>
+      </ul>
+
+      <p class="h2-tag" style="margin-top:14px;">H2: Why FitLife Gym in Hyderabad is Worth It</p>
+      <ul>
+        <li>Plans starting ₹999/month — cheaper than buying home equipment</li>
+        <li>CTA: Try FitLife Gym free for 7 days</li>
+      </ul>
+
+      <div class="local-seo-box">
+        <p>📍 <strong>Local SEO Integration:</strong> Targets "gym in Hyderabad", "gym membership Hyderabad price", and "is joining a gym worth it Hyderabad". Internal links to Blog 1 and Blog 2.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMPT DOCUMENTATION -->
+<section class="prompt-section" style="padding:64px 6%;">
+  <div class="sec-label" style="color:#6EE7B7;">Prompt Engineering</div>
+  <h2 style="color:white;margin-bottom:8px;">Prompts Used to Generate This SEO Pack</h2>
+  <p class="sub" style="color:#6B7280;margin-bottom:40px;">All prompts were run on Claude AI. Structured below with input and output documentation.</p>
+
+  <div class="prompt-card">
+    <h3>Prompt 1 — Keyword Research & Intent Mapping</h3>
+    <div class="prompt-box">
+      <p>You are an SEO strategist for a local business.<br/>
+Generate a keyword research list for "FitLife Gym" in Hyderabad, India.<br/>
+Business type: Local gym offering personal training, weight loss programs, Zumba, and diet plans.<br/>
+Target audience: Men and women aged 18–45 in Hyderabad.<br/>
+Provide 5 keywords with: keyword phrase, search intent (informational/local/transactional/commercial), estimated monthly searches, difficulty level (low/medium/high), and a blog topic idea for each.<br/>
+Format as a table.</p>
+    </div>
+    <div class="output-label">→ AI Output Summary</div>
+    <div class="output-box">
+      <p>Claude generated 5 high-relevance keywords with search intent mapping. Each keyword was matched to a blog topic and a search volume estimate. Local keywords like "best gym in Hyderabad" and transactional terms like "gym membership Hyderabad" were prioritized for conversion intent.</p>
+    </div>
+  </div>
+
+  <div class="prompt-card">
+    <h3>Prompt 2 — Content Cluster Structure</h3>
+    <div class="prompt-box">
+      <p>You are a content strategist.<br/>
+Create a content cluster plan for FitLife Gym in Hyderabad.<br/>
+The pillar page topic is: "The Ultimate Fitness Guide for Beginners in Hyderabad"<br/>
+Generate 5 cluster (supporting) article ideas that:<br/>
+- Target related long-tail keywords<br/>
+- Link back to the pillar page<br/>
+- Cover different stages of the customer journey (awareness, consideration, decision)<br/>
+For each cluster article provide: title, target keyword, internal link direction, and 2-sentence description.</p>
+    </div>
+    <div class="output-label">→ AI Output Summary</div>
+    <div class="output-box">
+      <p>Claude mapped 5 cluster articles around the pillar page with clear internal linking logic. Each article was assigned a keyword, user journey stage, and linking direction — creating a complete topic authority map for FitLife Gym to dominate fitness searches in Hyderabad.</p>
+    </div>
+  </div>
+
+  <div class="prompt-card">
+    <h3>Prompt 3 — SEO Blog Outline (H1–H3 Structure)</h3>
+    <div class="prompt-box">
+      <p>You are an SEO content writer.<br/>
+Write a detailed blog outline for: "How to Choose the Best Gym in Hyderabad – Complete 2024 Guide"<br/>
+Target keyword: best gym in Hyderabad<br/>
+Word count target: 1,800 words<br/>
+Structure with H1, H2, and H3 headings.<br/>
+Include local SEO: mention specific Hyderabad areas (Banjara Hills, Gachibowli, Kondapur).<br/>
+End with a CTA section linking to FitLife Gym's free trial offer.<br/>
+Make it helpful, readable, and conversion-focused.</p>
+    </div>
+    <div class="output-label">→ AI Output Summary</div>
+    <div class="output-box">
+      <p>Claude produced a full H1–H3 blog outline with 6 main sections and 18 subheadings. The outline included local area targeting, a comparison section, and a branded CTA. Structure follows Google's helpful content guidelines with both informational depth and transactional intent.</p>
+    </div>
+  </div>
+
+  <div class="prompt-card">
+    <h3>Prompt 4 — Local SEO Blog Adaptation</h3>
+    <div class="prompt-box">
+      <p>You are a local SEO content writer.<br/>
+Take the blog outline for "Weight Loss Tips for Beginners" and adapt it for local SEO targeting Hyderabad.<br/>
+Add: city-specific references, a local CTA (FitLife Gym free consultation), internal links to related blogs.<br/>
+Write the introduction paragraph (150 words) and conclusion paragraph (100 words) of this blog — SEO-optimized, helpful tone, no fluff.<br/>
+Target keyword in first 100 words: "weight loss tips for beginners in Hyderabad"</p>
+    </div>
+    <div class="output-label">→ AI Output Summary</div>
+    <div class="output-box">
+      <p>Claude wrote a locally adapted introduction with the target keyword placed naturally within the first 80 words. The conclusion included a local CTA directing readers to book a free trainer consultation at FitLife Gym in Hyderabad — converting informational readers into potential leads.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="padding:64px 6%;background:#F9FAFB;">
+  <div class="cta-section">
+    <h2>This SEO Blog Pack Was Built With Prompt Engineering</h2>
+    <p>Every keyword, cluster, outline, and local SEO strategy in this pack was generated using structured AI prompts — documented as part of the Future Interns Prompt Engineering Internship.</p>
+    <a href="#" class="btn-white">📂 View GitHub Repository</a>
+  </div>
+</section>
+
+<footer>
+  © 2024 Task 3 – AI SEO Blog & Content Cluster Generator | Future Interns Prompt Engineering Internship | FUTURE_PE_03
+</footer>
+
+</body>
+</html>
